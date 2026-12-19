@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МОЯ ПРЕМИЯ 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(ellipse at top, #1a1410 0%, #0a0a0f 70%);
+    color: #f5e6c8;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 2px solid #d4af37;
+  }
+  .trophy {
+    width: 180px;
+    height: auto;
+    margin: 0 auto 20px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+    animation: glow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .trophy:hover { transform: scale(1.05); }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)); }
+    to   { filter: drop-shadow(0 0 30px rgba(244, 208, 63, 0.7)); }
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #f4d03f;
+    text-shadow: 0 0 20px rgba(244, 208, 63, 0.4), 2px 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    color: #b8860b;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #f4d03f;
+    text-align: center;
+    margin: 60px 0 30px;
+    text-shadow: 0 0 15px rgba(244, 208, 63, 0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .category {
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.08), rgba(0,0,0,0.3));
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    padding: 30px 20px;
+  }
+  .category h3 {
+    font-size: 1.5rem;
+    color: #f4d03f;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 0.05em;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .card {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #f4d03f;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+    font-style: italic;
+  }
+  .card-number {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: #f4d03f;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(244, 208, 63, 0.5);
+    margin-bottom: 5px;
+    line-height: 1;
+  }
+  .card-unit {
+    color: #b8860b;
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  .card-joke {
+    color: #c9b88c;
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-bottom: 18px;
+  }
+
+  .sound-btn {
+    display: inline-block;
+    background: linear-gradient(145deg, #d4af37, #8b6914);
+    color: #1a1410;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+  }
+  .sound-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(244, 208, 63, 0.5);
+  }
+  .sound-btn.playing {
+    background: linear-gradient(145deg, #f4d03f, #b8860b);
+  }
+  .sound-btn.error {
+    background: linear-gradient(145deg, #6b4a10, #3d2a08);
+    color: #c9b88c;
+    cursor: not-allowed;
+  }
+
+  .laureate {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(244, 208, 63, 0.15), rgba(0,0,0,0.4));
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 50px 20px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .laureate::before {
+    content: '★';
+    position: absolute;
+    font-size: 15rem;
+    color: rgba(244, 208, 63, 0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .laureate-label {
+    font-size: 1.2rem;
+    color: #b8860b;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  .laureate-name {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #f4d03f;
+    text-shadow: 0 0 20px rgba(244, 208, 63, 0.5);
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.05em;
+  }
+
+  .goals {
+    margin-top: 60px;
+    padding: 40px 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .goals ul {
+    list-style: none;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .goals li {
+    padding: 15px 20px 15px 50px;
+    position: relative;
+    border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+    color: #f5e6c8;
+    font-size: 1.1rem;
+  }
+  .goals li:last-child { border-bottom: none; }
+  .goals li::before {
+    content: '◆';
+    position: absolute;
+    left: 20px;
+    color: #f4d03f;
+    font-size: 1.2rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #8b6914;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Вспышка при клике по кубку */
+  .trophy.flash {
+    animation: flash 0.6s ease-out;
+  }
+  @keyframes flash {
+    0%   { filter: drop-shadow(0 0 30px rgba(244, 208, 63, 0.7)); transform: scale(1); }
+    40%  { filter: drop-shadow(0 0 80px rgba(255, 255, 200, 1)) brightness(1.6); transform: scale(1.15); }
+    100% { filter: drop-shadow(0 0 30px rgba(244, 208, 63, 0.7)); transform: scale(1); }
+  }
+
+  /* Конфетти */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.95;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <audio id="player" preload="none"></audio>
+
+  <header>
+    <svg class="trophy" id="trophy" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" role="button" aria-label="Кликнуть для награждения лауреата">
+      <defs>
+        <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff4b8"/>
+          <stop offset="40%" stop-color="#f4d03f"/>
+          <stop offset="100%" stop-color="#b8860b"/>
+        </linearGradient>
+        <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#8b6914"/>
+        </linearGradient>
+      </defs>
+      <polygon points="100,10 108,30 128,30 112,42 118,62 100,50 82,62 88,42 72,30 92,30" fill="url(#gold)"/>
+      <path d="M 40 70 Q 40 150 100 170 Q 160 150 160 70 Z" fill="url(#gold)" stroke="#8b6914" stroke-width="2"/>
+      <path d="M 40 80 Q 10 90 15 120 Q 20 145 45 140" fill="none" stroke="url(#goldDark)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 160 80 Q 190 90 185 120 Q 180 145 155 140" fill="none" stroke="url(#goldDark)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 85 170 L 80 200 L 120 200 L 115 170 Z" fill="url(#goldDark)"/>
+      <rect x="60" y="200" width="80" height="15" fill="url(#gold)"/>
+      <rect x="50" y="215" width="100" height="20" fill="url(#goldDark)"/>
+      <text x="100" y="125" text-anchor="middle" fill="#8b6914" font-size="22" font-weight="bold" font-family="Georgia">2026</text>
+    </svg>
+    <h1>МОЯ ПРЕМИЯ 2026</h1>
+    <p class="subtitle">Шуточная церемония награждения по итогам года</p>
+  </header>
+
+  <div class="container">
+    <section class="categories">
+
+      <div class="category fade-in">
+        <h3>Редкий скин года</h3>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">Шанс года</div>
+            <div class="card-number">1 : 42 000</div>
+            <div class="card-unit">вероятность выпадения</div>
+            <div class="card-joke">Говорили, что это невозможно — а я всё равно выбил.</div>
+            <button class="sound-btn" data-src="audio/cat1a.mp3">🔊 Озвучить</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Кейсов года</div>
+            <div class="card-number">42 000</div>
+            <div class="card-unit">открыто в погоне за мечтой</div>
+            <div class="card-joke">Рандом не сломлен, а кошелёк — слегка задумался.</div>
+            <button class="sound-btn" data-src="audio/cat1b.mp3">🔊 Озвучить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category fade-in">
+        <h3>Математика года</h3>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">Оценка года</div>
+            <div class="card-number">5</div>
+            <div class="card-unit">по математике</div>
+            <div class="card-joke">Та самая, ради которой было пролито немало слёз над учебником.</div>
+            <button class="sound-btn" data-src="audio/cat2a.mp3">🔊 Озвучить</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Нервов года</div>
+            <div class="card-number">∞</div>
+            <div class="card-unit">потрачено на контрольные</div>
+            <div class="card-joke">Зато теперь пятёрка в четверти — и спокойная совесть.</div>
+            <button class="sound-btn" data-src="audio/cat2b.mp3">🔊 Озвучить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category fade-in">
+        <h3>Standoff 2 года</h3>
+        <div class="cards">
+          <div class="card">
+            <div class="card-title">Побед года</div>
+            <div class="card-number">50 %</div>
+            <div class="card-unit">матчей выиграно</div>
+            <div class="card-joke">Ровно половина — честная статистика настоящего бойца.</div>
+            <button class="sound-btn" data-src="audio/cat3a.mp3">🔊 Озвучить</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Матчей года</div>
+            <div class="card-number">847</div>
+            <div class="card-unit">сыграно за год</div>
+            <div class="card-joke">Каждый матч — маленький бой, каждая победа — большая радость.</div>
+            <button class="sound-btn" data-src="audio/cat3b.mp3">🔊 Озвучить</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="laureate fade-in">
+      <div class="laureate-label">Лауреат года</div>
+      <div class="laureate-name">colamix</div>
+    </section>
+
+    <section class="goals fade-in">
+      <h2>Цели на 2027</h2>
+      <ul>
+        <li>Апнуть Феникса в Standoff 2</li>
+        <li>Закрепить пятёрку по математике на весь год</li>
+        <li>Выбить ещё один редкий скин — теперь с шансом 1 из 100 000</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>© 2026 · Торжественно и с иронией</footer>
+
+<script>
+  // ===== Озвучка карточек =====
+  const player = document.getElementById('player');
+  const buttons = document.querySelectorAll('.sound-btn');
+  let activeBtn = null;
+
+  function resetBtn(btn, text) {
+    btn.textContent = text;
+    btn.classList.remove('playing', 'error');
+  }
+
+  buttons.forEach(btn => {
+    const originalText = '🔊 Озвучить';
+    btn.addEventListener('click', () => {
+      // Если кнопка в состоянии ошибки — сбрасываем и пробуем снова
+      if (btn.classList.contains('error')) {
+        resetBtn(btn, originalText);
+      }
+
+      // Если нажата та же кнопка, что сейчас играет — пауза/стоп
+      if (activeBtn === btn && !player.paused) {
+        player.pause();
+        resetBtn(btn, originalText);
+        activeBtn = null;
+        return;
+      }
+
+      // Останавливаем предыдущий звук и сбрасываем прошлую активную кнопку
+      player.pause();
+      if (activeBtn) resetBtn(activeBtn, originalText);
+
+      // Запускаем новый трек
+      const src = btn.getAttribute('data-src');
+      player.src = src;
+      player.load();
+      const playPromise = player.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Если браузер заблокировал автоплей или другая ошибка
+          btn.textContent = 'звук не найден';
+          btn.classList.add('error');
+          activeBtn = null;
+        });
+      }
+
+      btn.textContent = '⏸ Стоп';
+      btn.classList.add('playing');
+      activeBtn = btn;
+    });
+  });
+
+  // Если файл не найден (ошибка загрузки)
+  player.addEventListener('error', () => {
+    if (activeBtn) {
+      activeBtn.textContent = 'звук не найден';
+      activeBtn.classList.remove('playing');
+      activeBtn.classList.add('error');
+      activeBtn = null;
+    }
+  });
+
+  // Когда трек закончился — возвращаем кнопку в исходное состояние
+  player.addEventListener('ended', () => {
+    if (activeBtn) {
+      resetBtn(activeBtn, '🔊 Озвучить');
+      activeBtn = null;
+    }
+  });
+
+  // ===== Клик по кубку: фанфары + конфетти + вспышка =====
+  const trophy = document.getElementById('trophy');
+  const laureateAudioSrc = 'audio/laureate.mp3';
+
+  function launchConfetti() {
+    const colors = ['#f4d03f', '#d4af37', '#fff4b8', '#b8860b', '#ffffff'];
+    const count = 80;
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+      c.style.animationDelay = (Math.random() * 0.4) + 's';
+      c.style.transform = `rotate(${Math.random() * 360}deg)`;
+      if (Math.random() > 0.5) {
+        c.style.borderRadius = '50%';
+      }
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  trophy.addEventListener('click', () => {
+    // Вспышка
+    trophy.classList.remove('flash');
+    // Перезапуск анимации
+    void trophy.offsetWidth;
+    trophy.classList.add('flash');
+
+    // Конфетти
+    launchConfetti();
+
+    // Фанфары лауреата
+    player.pause();
+    if (activeBtn) {
+      resetBtn(activeBtn, '🔊 Озвучить');
+      activeBtn = null;
+    }
+    player.src = laureateAudioSrc;
+    player.load();
+    const p = player.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        // тихо: если файла нет, просто не играем
+      });
+    }
+  });
+
+  // ===== Плавное появление блоков =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
